@@ -188,6 +188,8 @@ def parse_folder(folder: Path, rules, plat_patterns):
         amt = float(amt_s)
         if "美团月付" in note:
             add(t, name, amt, cat, "美团", "美团月付(信用)", "美团/点评")
+        elif note.startswith("付款:Mastercard"):
+            add(t, name, amt, cat, "美团", note.removeprefix("付款:"), "美团/点评")
         elif not any(d == t[:5] and abs(a - amt) < 1 for d, a in ali_mt):
             add(t, name, amt, cat, "美团", "美团·支付宝(支付宝账单无此笔)", "美团/点评")
 
