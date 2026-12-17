@@ -1,4 +1,6 @@
 .DS_Store
+__pycache__/
+*.pyc
 tools/ocr
 
 # Ignore all local raw bills, detailed CSVs, local HTML dashboards, and personal matching rules.

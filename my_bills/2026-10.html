@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年10月账单 · 一鸣的支出账本</title>
+<style>
+:root {
+  --bg: #f6f7f8;
+  --card: #ffffff;
+  --ink: #18221d;
+  --muted: #64706a;
+  --line: #e3e7e4;
+  --green: #1f634b;
+  --green-soft: #eaf3ef;
+  --danger: #b43c34;
+  --danger-soft: #fdf0ef;
+  --amber: #9a6519;
+  --amber-soft: #fef7ec;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.left-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.back-btn:hover { background: var(--green-soft); border-color: #bdd6cb; }
+.page-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.sw-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 7px;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.sw-link:hover { color: var(--ink); border-color: #c5cec9; }
+.sw-link.active {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 16px 18px;
+}
+.k-label {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.k-val {
+  font-size: 24px;
+  font-weight: 750;
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+.k-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.k-bar {
+  height: 6px;
+  background: #edf0ee;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 7px;
+}
+.k-bar i { display: block; height: 100%; border-radius: 99px; }
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+.tag-ok { background: var(--green-soft); color: var(--green); }
+.tag-over { background: var(--danger-soft); color: var(--danger); }
+.tag-prog { background: var(--amber-soft); color: var(--amber); }
+
+.judgment {
+  background: #edf3ef;
+  border-left: 3.5px solid var(--green);
+  padding: 13px 18px;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.judgment strong { color: var(--green); }
+.judgment .fixed-detail {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.sankey-panel {
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.panel-head h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.panel-head .sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 8px;
+  font-weight: 400;
+}
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #f1f4f2;
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  user-select: none;
+}
+.sankey-wrap { width: 100%; overflow-x: auto; }
+#sankeySvg { display: block; width: 100%; min-width: 780px; height: auto; }
+.sankey-link {
+  fill: none;
+  stroke-opacity: 0.30;
+  transition: stroke-opacity 0.15s ease;
+  cursor: pointer;
+}
+.sankey-link.dimmed { stroke-opacity: 0.05; }
+.sankey-link.highlight { stroke-opacity: 0.72; }
+.sankey-node rect { rx: 2.5; cursor: pointer; transition: opacity 0.15s ease; }
+.sankey-node.dimmed rect, .sankey-node.dimmed text { opacity: 0.22; }
+.sankey-node text {
+  font-size: 12px;
+  fill: var(--ink);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.sankey-col-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--muted);
+  letter-spacing: 0.8px;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.col-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.col-title small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.bar-row { margin-bottom: 11px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+.bar-top strong { font-variant-numeric: tabular-nums; font-size: 13px; }
+.bar-top small { color: var(--muted); font-size: 11px; margin-left: 4px; font-weight: 400; }
+.track {
+  height: 6.5px;
+  border-radius: 3px;
+  background: #edf0ee;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #2b7a5e;
+  border-radius: 3px;
+}
+.track i.fixed-bar { background: #8c9c92; }
+
+footer {
+  margin-top: 26px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(20, 32, 26, 0.95);
+  color: #f4f7f5;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  z-index: 1000;
+  display: none;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .kpi-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="left-nav">
+      <a class="back-btn" href="../index.html">← 账单目录</a>
+      <h1 class="page-title" id="pageHeading"></h1>
+    </div>
+    <div class="switcher" id="monthSwitcher"></div>
+  </div>
+
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <div class="judgment" id="judgmentBox"></div>
+
+  <div class="card sankey-panel">
+    <div class="panel-head">
+      <h2>资金流向桑基图 <span class="sub">支付账户 → 消费平台 → 消费类目（悬停节点或流向查看明细占比）</span></h2>
+      <label class="toggle-label">
+        <input type="checkbox" id="excludeFixedToggle">
+        <span>剔除固定与大宗专项（仅看日常开销）</span>
+      </label>
+    </div>
+    <div class="sankey-wrap">
+      <svg id="sankeySvg" viewBox="0 0 1120 520"></svg>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <h3 class="col-title"><span>消费类目构成</span><small>Category</small></h3>
+      <div id="catList"></div>
+    </div>
+    <div class="card">
+      <h3 class="col-title"><span>消费平台构成</span><small>Platform</small></h3>
+      <div id="platList"></div>
+    </div>
+    <div class="card">
+      <h3 class="col-title"><span>支付账户构成</span><small>Funding</small></h3>
+      <div id="fundList"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>预算口径：个人日常开销 = 消费总计 − (社保 + 住房 + 车险 + 黄金) · 月预算 ¥4,000.00</span>
+    <span>仅展示分类聚合数据 · 原始逐笔流水保存在本地</span>
+  </footer>
+</div>
+
+<div id="tooltip"></div>
+
+<script id="summaryData" type="application/json">{"months":{"2026-09":{"ym":"2026-09","year":2026,"month":9,"days_in_month":30,"max_day":30,"is_partial":false,"count":170,"total":7780.75,"fixed":2455.48,"personal":5325.27,"budget":4000.0,"note":"9 月末开启国庆长途自驾，加油与高速 ETC 集中支出 ¥2,112，使当月个人开销达 ¥5,325（若剔除自驾路费则在 ¥3,214 左右）。","by_category":{"社保":2289.6,"餐饮":1475.99,"加油":1196.3,"ETC停车":915.2,"日用百货":768.95,"旅行住宿":338.0,"养车":241.48,"住房":165.88,"数码":145.9,"其他":98.24,"服饰":90.16,"交通":32.77,"文娱":22.28},"by_platform":{"社保":2289.6,"线下扫码·支付宝":1219.5,"加油":1196.3,"ETC/停车":915.2,"拼多多":641.97,"美团/点评":546.77,"叮咚买菜":356.47,"途家":198.0,"房租/公寓":165.88,"线下扫码·微信":126.6,"淘宝":43.28,"出行":32.77,"盒马":21.82,"Apple":21.0,"闲鱼":5.59},"by_funding":{"中行储蓄卡":3252.97,"支付宝小荷包":2009.66,"支付宝·日常":877.32,"Mastercard 信用卡":591.33,"花呗":350.0,"微信":318.97,"支付宝余额":249.13,"MasterCard 外币卡":90.16,"美团月付":41.21},"flows":[{"funding":"中行储蓄卡","platform":"社保","category":"社保","amount":2263.8},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"餐饮","amount":628.03},{"funding":"Mastercard 信用卡","platform":"加油","category":"加油","amount":591.33},{"funding":"中行储蓄卡","platform":"ETC/停车","category":"ETC停车","amount":484.07},{"funding":"支付宝·日常","platform":"ETC/停车","category":"ETC停车","amount":429.13},{"funding":"花呗","platform":"拼多多","category":"日用百货","amount":350.0},{"funding":"中行储蓄卡","platform":"加油","category":"加油","amount":273.62},{"funding":"支付宝小荷包","platform":"叮咚买菜","category":"餐饮","amount":256.16},{"funding":"支付宝余额","platform":"加油","category":"加油","amount":249.13},{"funding":"中行储蓄卡","platform":"美团/点评","category":"养车","amount":231.48},{"funding":"支付宝小荷包","platform":"拼多多","category":"日用百货","amount":200.82},{"funding":"支付宝小荷包","platform":"途家","category":"旅行住宿","amount":198.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"日用百货","amount":182.39},{"funding":"支付宝小荷包","platform":"美团/点评","category":"餐饮","amount":168.08},{"funding":"微信","platform":"房租/公寓","category":"住房","amount":165.88},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"旅行住宿","amount":140.0},{"funding":"支付宝·日常","platform":"美团/点评","category":"餐饮","amount":106.0},{"funding":"支付宝·日常","platform":"叮咚买菜","category":"餐饮","amount":100.31},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"数码","amount":99.9},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"服饰","amount":90.16},{"funding":"支付宝小荷包","platform":"加油","category":"加油","amount":82.22},{"funding":"微信","platform":"线下扫码·微信","category":"餐饮","amount":76.6},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"餐饮","amount":64.94},{"funding":"微信","platform":"线下扫码·微信","category":"其他","amount":49.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"其他","amount":38.0},{"funding":"美团月付","platform":"美团/点评","category":"餐饮","amount":37.05},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"日用百货","amount":33.75},{"funding":"支付宝·日常","platform":"社保","category":"社保","amount":25.8},{"funding":"支付宝小荷包","platform":"淘宝","category":"数码","amount":25.0},{"funding":"支付宝小荷包","platform":"盒马","category":"餐饮","amount":21.82},{"funding":"微信","platform":"Apple","category":"数码","amount":21.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"文娱","amount":21.0},{"funding":"支付宝小荷包","platform":"淘宝","category":"餐饮","amount":17.0},{"funding":"支付宝·日常","platform":"出行","category":"交通","amount":16.0},{"funding":"支付宝小荷包","platform":"出行","category":"交通","amount":12.27},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"养车","amount":10.0},{"funding":"支付宝小荷包","platform":"闲鱼","category":"其他","amount":5.59},{"funding":"微信","platform":"出行","category":"交通","amount":4.5},{"funding":"美团月付","platform":"美团/点评","category":"其他","amount":4.16},{"funding":"支付宝小荷包","platform":"ETC/停车","category":"ETC停车","amount":2.0},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"其他","amount":1.49},{"funding":"支付宝小荷包","platform":"淘宝","category":"文娱","amount":1.28},{"funding":"微信","platform":"线下扫码·微信","category":"日用百货","amount":1.0},{"funding":"微信","platform":"拼多多","category":"日用百货","amount":0.99}]},"2026-10":{"ym":"2026-10","year":2026,"month":10,"days_in_month":31,"max_day":31,"is_partial":false,"count":232,"total":21110.41,"fixed":13331.93,"personal":7778.48,"budget":4000.0,"note":"10 月叠加长途自驾（加油 ¥2,349）、折叠自行车（¥1,114）以及双月房租、车险、黄金等大宗专项，总消费 ¥21,110、个人开销 ¥7,778。","by_category":{"住房":4599.0,"黄金":4460.0,"加油":2348.59,"社保":2263.8,"车险":2009.13,"餐饮":1758.47,"运动户外":1114.2,"转给个人":490.0,"日用百货":476.11,"其他":357.67,"服饰":351.0,"旅行住宿":255.6,"文娱":253.32,"ETC停车":135.5,"交通":103.37,"数码":94.65,"养车":40.0},"by_platform":{"房租/公寓":4594.0,"淘宝":4477.88,"加油":2348.59,"社保":2263.8,"车险":2009.13,"线下扫码·支付宝":1845.33,"京东":1114.2,"美团/点评":620.92,"拼多多":579.08,"转给个人":490.0,"线下扫码·微信":283.7,"叮咚买菜":144.54,"途家":138.0,"ETC/停车":135.5,"出行":65.74},"by_funding":{"微信":5372.2,"支付宝小荷包":4878.43,"海外支付(淘宝)":4460.0,"中行储蓄卡":2263.8,"支付宝·日常":1620.41,"京东白条":1114.2,"Mastercard 信用卡":973.18,"MasterCard 外币卡":298.15,"美团月付":130.04},"flows":[{"funding":"微信","platform":"房租/公寓","category":"住房","amount":4594.0},{"funding":"海外支付(淘宝)","platform":"淘宝","category":"黄金","amount":4460.0},{"funding":"中行储蓄卡","platform":"社保","category":"社保","amount":2263.8},{"funding":"支付宝小荷包","platform":"车险","category":"车险","amount":2009.13},{"funding":"京东白条","platform":"京东","category":"运动户外","amount":1114.2},{"funding":"Mastercard 信用卡","platform":"加油","category":"加油","amount":973.18},{"funding":"支付宝小荷包","platform":"加油","category":"加油","amount":704.16},{"funding":"支付宝·日常","platform":"加油","category":"加油","amount":671.25},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"餐饮","amount":574.43},{"funding":"微信","platform":"转给个人","category":"转给个人","amount":490.0},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"餐饮","amount":340.9},{"funding":"支付宝小荷包","platform":"美团/点评","category":"餐饮","amount":294.88},{"funding":"支付宝小荷包","platform":"拼多多","category":"日用百货","amount":254.97},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"服饰","amount":241.0},{"funding":"微信","platform":"线下扫码·微信","category":"餐饮","amount":151.4},{"funding":"支付宝小荷包","platform":"叮咚买菜","category":"餐饮","amount":144.54},{"funding":"支付宝小荷包","platform":"途家","category":"旅行住宿","amount":138.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"文娱","amount":125.52},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"日用百货","amount":123.28},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"文娱","amount":114.8},{"funding":"支付宝·日常","platform":"ETC/停车","category":"ETC停车","amount":111.5},{"funding":"支付宝·日常","platform":"美团/点评","category":"餐饮","amount":101.0},{"funding":"微信","platform":"线下扫码·微信","category":"其他","amount":96.5},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"其他","amount":95.4},{"funding":"支付宝·日常","platform":"美团/点评","category":"服饰","amount":95.0},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"数码","amount":94.65},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"其他","amount":93.1},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"餐饮","amount":88.7},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"旅行住宿","amount":67.0},{"funding":"美团月付","platform":"美团/点评","category":"餐饮","amount":62.62},{"funding":"美团月付","platform":"美团/点评","category":"其他","amount":54.79},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"旅行住宿","amount":50.6},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"日用百货","amount":36.1},{"funding":"微信","platform":"线下扫码·微信","category":"日用百货","amount":35.8},{"funding":"支付宝小荷包","platform":"出行","category":"交通","amount":35.12},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"养车","amount":27.0},{"funding":"支付宝·日常","platform":"出行","category":"交通","amount":26.12},{"funding":"支付宝·日常","platform":"拼多多","category":"日用百货","amount":25.96},{"funding":"支付宝小荷包","platform":"ETC/停车","category":"ETC停车","amount":24.0},{"funding":"支付宝·日常","platform":"淘宝","category":"其他","amount":17.88},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"服饰","amount":15.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"交通","amount":15.0},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"养车","amount":13.0},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"文娱","amount":13.0},{"funding":"美团月付","platform":"美团/点评","category":"交通","amount":12.63},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"交通","amount":10.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"住房","amount":5.0},{"funding":"微信","platform":"出行","category":"交通","amount":4.5}]},"2026-11":{"ym":"2026-11","year":2026,"month":11,"days_in_month":30,"max_day":30,"is_partial":false,"count":128,"total":8762.82,"fixed":4357.4,"personal":4405.42,"budget":4000.0,"note":"11 月回归日常通勤节奏（专项含黄金饰品 ¥2,020），个人开销 ¥4,405；扣除添置椅子大件（¥650）后日常开销约 ¥3,755，落在预算线内。","by_category":{"社保":2263.8,"黄金":2019.6,"餐饮":1722.56,"日用百货":769.68,"家居":650.0,"加油":368.0,"数码":235.81,"养车":195.61,"交通":130.7,"服饰":129.03,"其他":100.03,"住房":74.0,"ETC停车":47.0,"文娱":32.0,"旅行住宿":15.0,"运动户外":10.0},"by_platform":{"社保":2263.8,"京东":2166.7,"拼多多":967.69,"线下扫码·支付宝":912.43,"线下扫码·微信":826.86,"叮咚买菜":543.58,"美团/点评":370.54,"加油":368.0,"淘宝":204.99,"房租/公寓":69.0,"ETC/停车":47.0,"闲鱼":9.03,"出行":7.2,"Apple":6.0},"by_funding":{"微信":3180.72,"京东在线支付":2166.7,"支付宝小荷包":1553.43,"支付宝·日常":1076.96,"Mastercard 信用卡":378.6,"MasterCard 外币卡":347.71,"美团月付":58.7},"flows":[{"funding":"微信","platform":"社保","category":"社保","amount":2263.8},{"funding":"京东在线支付","platform":"京东","category":"黄金","amount":2019.6},{"funding":"微信","platform":"线下扫码·微信","category":"家居","amount":650.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"餐饮","amount":629.63},{"funding":"支付宝小荷包","platform":"叮咚买菜","category":"餐饮","amount":361.75},{"funding":"支付宝小荷包","platform":"拼多多","category":"日用百货","amount":351.8},{"funding":"支付宝·日常","platform":"拼多多","category":"日用百货","amount":254.32},{"funding":"Mastercard 信用卡","platform":"美团/点评","category":"餐饮","amount":194.6},{"funding":"支付宝·日常","platform":"加油","category":"加油","amount":184.0},{"funding":"Mastercard 信用卡","platform":"加油","category":"加油","amount":184.0},{"funding":"支付宝·日常","platform":"叮咚买菜","category":"餐饮","amount":181.83},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"数码","amount":148.32},{"funding":"京东在线支付","platform":"京东","category":"养车","amount":145.61},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"服饰","amount":129.03},{"funding":"支付宝·日常","platform":"淘宝","category":"交通","amount":120.48},{"funding":"微信","platform":"线下扫码·微信","category":"餐饮","amount":104.86},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"餐饮","amount":88.3},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"数码","amount":80.0},{"funding":"支付宝·日常","platform":"美团/点评","category":"餐饮","amount":79.0},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"日用百货","amount":70.36},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"其他","amount":70.0},{"funding":"微信","platform":"房租/公寓","category":"住房","amount":69.0},{"funding":"支付宝小荷包","platform":"淘宝","category":"日用百货","amount":51.51},{"funding":"微信","platform":"线下扫码·微信","category":"养车","amount":50.0},{"funding":"美团月付","platform":"美团/点评","category":"餐饮","amount":44.35},{"funding":"支付宝小荷包","platform":"美团/点评","category":"餐饮","amount":38.24},{"funding":"支付宝·日常","platform":"淘宝","category":"文娱","amount":32.0},{"funding":"支付宝·日常","platform":"ETC/停车","category":"ETC停车","amount":32.0},{"funding":"微信","platform":"线下扫码·微信","category":"其他","amount":20.0},{"funding":"支付宝小荷包","platform":"ETC/停车","category":"ETC停车","amount":15.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"旅行住宿","amount":15.0},{"funding":"支付宝小荷包","platform":"线下扫码·支付宝","category":"日用百货","amount":14.5},{"funding":"微信","platform":"拼多多","category":"日用百货","amount":13.86},{"funding":"美团月付","platform":"美团/点评","category":"日用百货","amount":13.33},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"运动户外","amount":10.0},{"funding":"支付宝·日常","platform":"闲鱼","category":"其他","amount":9.03},{"funding":"支付宝小荷包","platform":"出行","category":"交通","amount":6.0},{"funding":"微信","platform":"Apple","category":"数码","amount":6.0},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"住房","amount":5.0},{"funding":"微信","platform":"线下扫码·微信","category":"交通","amount":2.0},{"funding":"京东在线支付","platform":"京东","category":"数码","amount":1.49},{"funding":"微信","platform":"出行","category":"交通","amount":1.2},{"funding":"美团月付","platform":"美团/点评","category":"交通","amount":1.02},{"funding":"支付宝·日常","platform":"淘宝","category":"其他","amount":1.0}]},"2026-12":{"ym":"2026-12","year":2026,"month":12,"days_in_month":31,"max_day":16,"is_partial":true,"count":74,"total":6506.23,"fixed":4415.3,"personal":2090.93,"budget":4000.0,"note":"截至 12 月 16 日（时间进度 51.6%），个人开销 ¥2,091（占月预算 52.3%，含家居采购 ¥405），支出节奏与时间进度同步。","by_category":{"社保":2263.8,"住房":2151.5,"餐饮":961.56,"日用百货":726.14,"文娱":178.38,"其他":111.65,"运动户外":66.77,"服饰":26.63,"数码":13.0,"交通":6.8},"by_platform":{"社保":2263.8,"房租/公寓":2146.5,"线下扫码·支付宝":990.88,"拼多多":388.18,"美团/点评":240.14,"淘宝":222.76,"叮咚买菜":192.56,"盒马":44.41,"Apple":13.0,"线下扫码·微信":4.0},"by_funding":{"微信":4427.3,"支付宝·日常":1129.22,"支付宝余额":404.89,"Mastercard 信用卡":200.0,"花呗":151.9,"支付宝小荷包":93.64,"MasterCard 外币卡":85.4,"美团月付":13.88},"flows":[{"funding":"微信","platform":"社保","category":"社保","amount":2263.8},{"funding":"微信","platform":"房租/公寓","category":"住房","amount":2146.5},{"funding":"支付宝余额","platform":"线下扫码·支付宝","category":"日用百货","amount":404.89},{"funding":"支付宝·日常","platform":"美团/点评","category":"餐饮","amount":226.26},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"餐饮","amount":213.54},{"funding":"Mastercard 信用卡","platform":"线下扫码·支付宝","category":"餐饮","amount":200.0},{"funding":"支付宝·日常","platform":"叮咚买菜","category":"餐饮","amount":192.56},{"funding":"花呗","platform":"拼多多","category":"日用百货","amount":151.9},{"funding":"支付宝·日常","platform":"淘宝","category":"文娱","amount":122.78},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"其他","amount":104.65},{"funding":"支付宝小荷包","platform":"拼多多","category":"日用百货","amount":93.64},{"funding":"支付宝·日常","platform":"淘宝","category":"餐饮","amount":70.91},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"运动户外","amount":66.77},{"funding":"支付宝·日常","platform":"拼多多","category":"日用百货","amount":57.24},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"文娱","amount":55.6},{"funding":"支付宝·日常","platform":"盒马","category":"餐饮","amount":44.41},{"funding":"MasterCard 外币卡","platform":"拼多多","category":"服饰","amount":18.63},{"funding":"美团月付","platform":"美团/点评","category":"餐饮","amount":13.88},{"funding":"微信","platform":"Apple","category":"数码","amount":13.0},{"funding":"支付宝·日常","platform":"淘宝","category":"日用百货","amount":11.27},{"funding":"支付宝·日常","platform":"淘宝","category":"服饰","amount":8.0},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"日用百货","amount":7.2},{"funding":"支付宝·日常","platform":"淘宝","category":"交通","amount":6.8},{"funding":"支付宝·日常","platform":"线下扫码·支付宝","category":"住房","amount":5.0},{"funding":"微信","platform":"线下扫码·微信","category":"其他","amount":4.0},{"funding":"支付宝·日常","platform":"淘宝","category":"其他","amount":3.0}]}}}</script>
+<script>
+const SUMMARY = JSON.parse(document.getElementById("summaryData").textContent);
+const VIEW = "2026-10";
+const FIXED_CATS = new Set(["社保", "住房", "车险", "黄金"]);
+
+const PAL_FUND = ["#1f634b", "#2563eb", "#0d9488", "#4f46e5", "#0284c7", "#64748b", "#7c3aed", "#b45309"];
+const PAL_PLAT = ["#059669", "#d97706", "#2563eb", "#db2777", "#0891b2", "#ea580c", "#4f46e5", "#65a30d", "#475569"];
+const PAL_CAT  = ["#1f634b", "#2563eb", "#ea580c", "#7c3aed", "#0891b2", "#d97706", "#db2777", "#16a34a", "#64748b"];
+
+const fmtNum = new Intl.NumberFormat("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = n => "¥" + fmtNum.format(Number(n || 0));
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const monthKeys = Object.keys(SUMMARY.months).sort();
+let excludeFixed = false;
+
+function getViewData(view) {
+  if (view !== "all" && SUMMARY.months[view]) return SUMMARY.months[view];
+  const ms = monthKeys.map(k => SUMMARY.months[k]);
+  let count = 0, total = 0, fixed = 0, personal = 0, budget = 0, days = 0;
+  const by_category = {}, by_platform = {}, by_funding = {};
+  const flowMap = new Map();
+  for (const m of ms) {
+    count += m.count; total += m.total; fixed += m.fixed; personal += m.personal; budget += m.budget;
+    days += m.is_partial ? m.max_day : m.days_in_month;
+    for (const [k, v] of Object.entries(m.by_category)) by_category[k] = (by_category[k] || 0) + v;
+    for (const [k, v] of Object.entries(m.by_platform)) by_platform[k] = (by_platform[k] || 0) + v;
+    for (const [k, v] of Object.entries(m.by_funding)) by_funding[k] = (by_funding[k] || 0) + v;
+    for (const fl of m.flows) {
+      const key = `${fl.funding}\x00${fl.platform}\x00${fl.category}`;
+      flowMap.set(key, (flowMap.get(key) || 0) + fl.amount);
+    }
+  }
+  const sortObj = obj => Object.fromEntries(Object.entries(obj).sort((a, b) => b[1] - a[1]));
+  const flows = [...flowMap.entries()].map(([k, amount]) => {
+    const [funding, platform, category] = k.split("\x00");
+    return { funding, platform, category, amount };
+  });
+  return {
+    ym: "all", is_all: true,
+    span: `${monthKeys[0]} ~ ${monthKeys[monthKeys.length - 1]}`,
+    month_count: ms.length, days_elapsed: days,
+    count, total, fixed, personal, budget,
+    note: `累计 ${ms.length} 期（${monthKeys[0]} 至 ${monthKeys[monthKeys.length - 1]}，共 ${days} 天、${count} 笔）：总消费 ${fmt(total)}，固定与专项合计 ${fmt(fixed)}，个人日常开销合计 ${fmt(personal)}（同期累计预算基准 ${fmt(budget)}）。`,
+    by_category: sortObj(by_category),
+    by_platform: sortObj(by_platform),
+    by_funding: sortObj(by_funding),
+    flows
+  };
+}
+
+const D = getViewData(VIEW);
+
+// Switcher & Heading
+document.getElementById("pageHeading").textContent = D.is_all
+  ? `全期汇总看板（${D.span}）`
+  : `${D.year} 年 ${D.month} 月账单${D.is_partial ? `（截至 ${D.max_day} 日）` : ""}`;
+
+const swHtml = [`<a class="sw-link ${VIEW === 'all' ? 'active' : ''}" href="all.html">全期汇总</a>`]
+  .concat([...monthKeys].reverse().map(k => {
+    const m = SUMMARY.months[k];
+    const lbl = m.is_partial ? `${k} (至${m.max_day}日)` : k;
+    return `<a class="sw-link ${VIEW === k ? 'active' : ''}" href="${k}.html">${esc(lbl)}</a>`;
+  })).join("");
+document.getElementById("monthSwitcher").innerHTML = swHtml;
+
+// KPIs & Judgment
+const days = D.is_all ? D.days_elapsed : (D.is_partial ? D.max_day : D.days_in_month);
+const pct = D.budget ? (D.personal / D.budget * 100) : 0;
+let tagCls = "tag-ok", tagTxt = `${pct.toFixed(1)}%`, barColor = "var(--green)";
+if (D.is_partial) { tagCls = "tag-prog"; tagTxt = `进行中 ${pct.toFixed(1)}%`; barColor = "var(--amber)"; }
+else if (pct > 100) { tagCls = "tag-over"; tagTxt = `超支 +${fmt(D.personal - D.budget)}`; barColor = "var(--danger)"; }
+else { tagTxt = `预算内 (${pct.toFixed(1)}%)`; }
+
+const fixedParts = ["社保", "住房", "车险", "黄金"]
+  .filter(c => (D.by_category[c] || 0) > 0)
+  .map(c => `${c} ${fmt(D.by_category[c])}`)
+  .join(" · ") || "无固定/专项支出";
+
+document.getElementById("kpiRow").innerHTML = `
+  <div class="card">
+    <div class="k-label"><span>消费总计</span><span>${D.count} 笔</span></div>
+    <div class="k-val">${fmt(D.total)}</div>
+    <div class="k-sub">统计 ${days} 天 · 全口径日均 ${fmt(days ? D.total / days : 0)}</div>
+  </div>
+  <div class="card">
+    <div class="k-label"><span>个人日常开销</span><span class="tag ${tagCls}">${esc(tagTxt)}</span></div>
+    <div class="k-val">${fmt(D.personal)}</div>
+    <div class="k-sub">预算基准 ${fmt(D.budget)}</div>
+    <div class="k-bar"><i style="width:${Math.min(100, pct).toFixed(1)}%;background:${barColor}"></i></div>
+  </div>
+  <div class="card">
+    <div class="k-label"><span>固定与大宗专项</span><span>占 ${D.total ? (D.fixed / D.total * 100).toFixed(1) : 0}%</span></div>
+    <div class="k-val">${fmt(D.fixed)}</div>
+    <div class="k-sub">${esc(fixedParts)}</div>
+  </div>
+  <div class="card">
+    <div class="k-label"><span>日常日均开销</span><span>剔除专项后</span></div>
+    <div class="k-val">${fmt(days ? D.personal / days : 0)}</div>
+    <div class="k-sub">参考日均预算线 ¥133.33 / 天</div>
+  </div>
+`;
+
+document.getElementById("judgmentBox").innerHTML = `
+  <strong>本期判断：</strong>${esc(D.note)}
+  <span class="fixed-detail">固定与专项明细：${esc(fixedParts)}</span>
+`;
+
+function renderSankey() {
+  const svg = document.getElementById("sankeySvg");
+  const flows = excludeFixed ? D.flows.filter(f => !FIXED_CATS.has(f.category)) : D.flows;
+  const sumAll = flows.reduce((s, f) => s + f.amount, 0);
+  if (!flows.length || sumAll <= 0) {
+    svg.innerHTML = `<text x="560" y="260" text-anchor="middle" fill="#64706a" font-size="14">当前筛选下暂无流向数据</text>`;
+    return;
+  }
+
+  const W = 1120, H = 520;
+  const padTop = 34, padBottom = 16, padLeft = 180, padRight = 180;
+  const nodeW = 16, nodeGap = 9;
+  const availH = H - padTop - padBottom;
+
+  function buildLayer(field, palette) {
+    const map = new Map();
+    for (const f of flows) map.set(f[field], (map.get(f[field]) || 0) + f.amount);
+    const sorted = [...map.entries()].sort((a, b) => b[1] - a[1]);
+    const totalGap = Math.max(0, (sorted.length - 1) * nodeGap);
+    const scale = (availH - totalGap) / sumAll;
+    let y = padTop;
+    const nodes = sorted.map(([name, val], i) => {
+      const h = Math.max(3, val * scale);
+      const nd = { field, name, val, y, h, color: palette[i % palette.length], inOff: 0, outOff: 0 };
+      y += h + nodeGap;
+      return nd;
+    });
+    const used = (y - nodeGap) - padTop;
+    if (used > availH && nodes.length > 1) {
+      const ratio = availH / used;
+      let ny = padTop;
+      for (const nd of nodes) {
+        nd.h = Math.max(2.5, nd.h * ratio);
+        nd.y = ny;
+        ny += nd.h + nodeGap * ratio;
+      }
+    }
+    return new Map(nodes.map(n => [n.name, n]));
+  }
+
+  const col0 = buildLayer("funding", PAL_FUND);
+  const col1 = buildLayer("platform", PAL_PLAT);
+  const col2 = buildLayer("category", PAL_CAT);
+  const x0 = padLeft, x1 = Math.round(W / 2 - nodeW / 2), x2 = W - padRight - nodeW;
+
+  function makeLinks(srcField, dstField, srcMap, dstMap, sx, dx, stage) {
+    const pair = new Map();
+    for (const f of flows) {
+      const k = f[srcField] + "\x00" + f[dstField];
+      pair.set(k, (pair.get(k) || 0) + f.amount);
+    }
+    const list = [...pair.entries()].map(([k, val]) => {
+      const [sn, dn] = k.split("\x00");
+      return { s: srcMap.get(sn), d: dstMap.get(dn), val, stage };
+    }).sort((a, b) => (a.s.y - b.s.y) || (a.d.y - b.d.y));
+
+    return list.map(p => {
+      const sh = (p.val / p.s.val) * p.s.h;
+      const dh = (p.val / p.d.val) * p.d.h;
+      const sy = p.s.y + p.s.outOff + sh / 2;
+      const dy = p.d.y + p.d.inOff + dh / 2;
+      p.s.outOff += sh;
+      p.d.inOff += dh;
+      const thick = Math.max(1.3, (sh + dh) / 2);
+      const mx = (sx + nodeW + dx) / 2;
+      const path = `M ${sx + nodeW} ${sy.toFixed(2)} C ${mx.toFixed(2)} ${sy.toFixed(2)}, ${mx.toFixed(2)} ${dy.toFixed(2)}, ${dx} ${dy.toFixed(2)}`;
+      return { ...p, thick, path, color: p.s.color };
+    });
+  }
+
+  const allLinks = [
+    ...makeLinks("funding", "platform", col0, col1, x0, x1, 0),
+    ...makeLinks("platform", "category", col1, col2, x1, x2, 1)
+  ];
+
+  let out = `
+    <text class="sankey-col-title" x="${x0 + nodeW}" y="18" text-anchor="end">支付账户</text>
+    <text class="sankey-col-title" x="${x1 + nodeW / 2}" y="18" text-anchor="middle">消费平台</text>
+    <text class="sankey-col-title" x="${x2}" y="18" text-anchor="start">消费类目</text>
+    <g>
+  `;
+  allLinks.forEach((l, i) => {
+    const p = (l.val / sumAll * 100).toFixed(1);
+    out += `<path class="sankey-link" data-i="${i}" data-tip="${esc(l.s.name)} → ${esc(l.d.name)}<br><strong>${fmt(l.val)}</strong> (${p}%)" d="${l.path}" stroke="${l.color}" stroke-width="${l.thick.toFixed(2)}" />`;
+  });
+  out += `</g><g>`;
+
+  function drawCol(map, x, pos) {
+    for (const nd of map.values()) {
+      const p = (nd.val / sumAll * 100).toFixed(1);
+      const tx = pos === "left" ? x - 9 : x + nodeW + 8;
+      const anchor = pos === "left" ? "end" : "start";
+      const ty = nd.y + nd.h / 2 + 4;
+      const show = nd.h >= 11 || map.size <= 14;
+      out += `
+        <g class="sankey-node" data-field="${nd.field}" data-name="${esc(nd.name)}" data-tip="${esc(nd.name)}<br><strong>${fmt(nd.val)}</strong> (占比 ${p}%)">
+          <rect x="${x}" y="${nd.y.toFixed(2)}" width="${nodeW}" height="${nd.h.toFixed(2)}" fill="${nd.color}" />
+          ${show ? `<text x="${tx}" y="${ty.toFixed(2)}" text-anchor="${anchor}">${esc(nd.name)} · ${fmt(nd.val)}</text>` : ""}
+        </g>
+      `;
+    }
+  }
+  drawCol(col0, x0, "left");
+  drawCol(col1, x1, "mid");
+  drawCol(col2, x2, "right");
+  out += `</g>`;
+  svg.innerHTML = out;
+
+  const tip = document.getElementById("tooltip");
+  const showTip = (e, html) => { tip.innerHTML = html; tip.style.display = "block"; moveTip(e); };
+  const moveTip = e => {
+    tip.style.left = Math.min(window.innerWidth - 260, e.clientX + 14) + "px";
+    tip.style.top = Math.max(12, e.clientY - 18) + "px";
+  };
+  const hideTip = () => { tip.style.display = "none"; };
+
+  const linkEls = svg.querySelectorAll(".sankey-link");
+  const nodeEls = svg.querySelectorAll(".sankey-node");
+
+  nodeEls.forEach(nd => {
+    const field = nd.dataset.field, name = nd.dataset.name;
+    nd.addEventListener("mouseenter", e => {
+      showTip(e, nd.dataset.tip);
+      const fSet = new Set(), pSet = new Set(), cSet = new Set();
+      flows.forEach(fl => {
+        if (fl[field] === name) { fSet.add(fl.funding); pSet.add(fl.platform); cSet.add(fl.category); }
+      });
+      linkEls.forEach((el, idx) => {
+        const l = allLinks[idx];
+        const hit = field === "funding"
+          ? (l.stage === 0 ? l.s.name === name : flows.some(fl => fl.funding === name && fl.platform === l.s.name && fl.category === l.d.name))
+          : (field === "platform"
+            ? (l.stage === 0 ? l.d.name === name : l.s.name === name)
+            : (l.stage === 1 ? l.d.name === name : flows.some(fl => fl.category === name && fl.funding === l.s.name && fl.platform === l.d.name)));
+        el.classList.toggle("highlight", hit);
+        el.classList.toggle("dimmed", !hit);
+      });
+      nodeEls.forEach(o => {
+        const ok = (o.dataset.field === "funding" && fSet.has(o.dataset.name)) ||
+                   (o.dataset.field === "platform" && pSet.has(o.dataset.name)) ||
+                   (o.dataset.field === "category" && cSet.has(o.dataset.name));
+        o.classList.toggle("dimmed", !ok);
+      });
+    });
+    nd.addEventListener("mousemove", moveTip);
+    nd.addEventListener("mouseleave", () => {
+      hideTip();
+      linkEls.forEach(el => el.classList.remove("highlight", "dimmed"));
+      nodeEls.forEach(el => el.classList.remove("dimmed"));
+    });
+  });
+
+  linkEls.forEach(el => {
+    el.addEventListener("mouseenter", e => {
+      showTip(e, el.dataset.tip);
+      linkEls.forEach(o => { o.classList.toggle("highlight", o === el); o.classList.toggle("dimmed", o !== el); });
+    });
+    el.addEventListener("mousemove", moveTip);
+    el.addEventListener("mouseleave", () => {
+      hideTip();
+      linkEls.forEach(o => o.classList.remove("highlight", "dimmed"));
+    });
+  });
+}
+
+function renderBreakdown(id, obj, total, markFixed) {
+  const entries = Object.entries(obj);
+  const maxVal = entries.length ? entries[0][1] : 1;
+  document.getElementById(id).innerHTML = entries.map(([k, v]) => {
+    const p = total ? (v / total * 100).toFixed(1) : "0.0";
+    const w = Math.max(1.5, (v / maxVal * 100)).toFixed(1);
+    const isFix = markFixed && FIXED_CATS.has(k);
+    return `
+      <div class="bar-row">
+        <div class="bar-top">
+          <span>${esc(k)}${isFix ? '<small>(专项)</small>' : ''}</span>
+          <strong>${fmt(v)}<small>${p}%</small></strong>
+        </div>
+        <div class="track"><i class="${isFix ? 'fixed-bar' : ''}" style="width:${w}%"></i></div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.getElementById("excludeFixedToggle").addEventListener("change", e => {
+  excludeFixed = e.target.checked;
+  renderSankey();
+});
+
+renderSankey();
+renderBreakdown("catList", D.by_category, D.total, true);
+renderBreakdown("platList", D.by_platform, D.total, false);
+renderBreakdown("fundList", D.by_funding, D.total, false);
+</script>
+</body>
+</html>

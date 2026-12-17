@@ -1,6 +1,6 @@
 # AI 记账工作流
 
-用 Pinky 读取 iPhone 上 6 个 App 的账单，原始流水只存本地 `data/<YYYY-MM>/`（Git 忽略），再运行脚本更新公开的月度汇总与 GitBook 文档。
+用 Pinky 读取 iPhone 上 6 个 App 的账单，原始流水只存本地 `data/<YYYY-MM>/`（Git 忽略），再运行脚本更新公开的月度汇总与 GitHub Pages 静态网页。
 
 ## 1. 算账口径
 
@@ -43,6 +43,6 @@
    ```
    脚本会自动扫描本地 `data/20*` 原始账单，与已有的 `data/summary.json` 合并（换新电脑后即使没有旧月份原始流水，历史月份汇总也不会丢），并自动刷新：
    - `data/summary.json`（仅含月度分类/平台/账户汇总，无任何时间与商品名隐私）
-   - `README.md`、`SUMMARY.md`、`my_bills/<YYYY-MM>.md`（GitBook 页面）
+   - `index.html`、`my_bills/<YYYY-MM>.html`、`README.md`（GitHub Pages 静态网页与归档页）
    - `data/transactions.csv`（本地全量逐笔明细，Git 自动忽略）
-2. 提交前执行 `git status` 与 `git diff` 检查，确认**没有任何逐笔流水、具体时间、商品名、人名或手机号**进入版本库，然后 `git commit` 并推送即可，GitBook.com 会自动同步更新。
+2. 提交前执行 `git status` 与 `git diff` 检查，确认**没有任何逐笔流水、具体时间、商品名、人名或手机号**进入版本库，然后 `git commit` 并推送即可，GitHub Pages 会自动更新线上页面。
