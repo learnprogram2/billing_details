@@ -1,0 +1,7 @@
+.DS_Store
+tools/ocr
+
+# Ignore all local raw bills, detailed CSVs, local HTML dashboards, and personal matching rules.
+# Only data/summary.json (pure monthly category/platform/funding aggregates) is tracked in Git.
+data/*
+!data/summary.json
