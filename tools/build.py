@@ -340,6 +340,28 @@ def main():
                 w.writerow([i, r["month"], r["date"], r["fund"], r["fund_detail"], r["plat"], r["cat"], r["name"], r["amt"], r["wallet"], "消费"])
         print(f"Local CSV: {len(all_local_rows)} rows -> {csv_path}")
 
+        dash_path = DATA_DIR / "dashboard.html"
+        if dash_path.exists():
+            dash_html = dash_path.read_text(encoding="utf-8")
+            csv_text = csv_path.read_text(encoding="utf-8").replace("</script>", "<\\/script>").strip()
+            dash_html = re.sub(
+                r'(<script id="embeddedCsv" type="text/plain">).*?(</script>)',
+                lambda m: m.group(1) + csv_text + m.group(2),
+                dash_html,
+                count=1,
+                flags=re.S,
+            )
+            notes_by_m = {int(ym.split("-")[1]): txt for ym, txt in notes_map.items()}
+            dash_html = re.sub(
+                r"const MONTH_NOTES = \{.*?\};",
+                "const MONTH_NOTES = " + json.dumps(notes_by_m, ensure_ascii=False, indent=2) + ";",
+                dash_html,
+                count=1,
+                flags=re.S,
+            )
+            dash_path.write_text(dash_html, encoding="utf-8")
+            print(f"Local Dashboard updated -> {dash_path}")
+
     render_all(ROOT, summary)
     render_readme(summary["months"])
     print(f"Rendered index.html + {len(summary['months'])} monthly HTML pages: {', '.join(summary['months'].keys())}")
