@@ -1,5 +1,1225 @@
 {
   "months": {
+    "2026-01": {
+      "ym": "2026-01",
+      "year": 2026,
+      "month": 1,
+      "days_in_month": 31,
+      "max_day": 31,
+      "is_partial": false,
+      "count": 167,
+      "total": 9082.57,
+      "fixed": 2505.77,
+      "personal": 6576.8,
+      "budget": 4000.0,
+      "note": "1 月个人开销 ¥6,576.80（超预算 ¥2,576.80），主要受采购京东超市卡（¥1,500.00）及冬季服饰（¥498.00）拉动，餐饮支出 ¥2,328.74。",
+      "by_category": {
+        "餐饮": 2328.74,
+        "社保": 2238.0,
+        "其他": 1670.82,
+        "日用百货": 825.37,
+        "服饰": 498.0,
+        "文娱": 425.61,
+        "加油": 384.33,
+        "住房": 260.0,
+        "数码": 202.14,
+        "ETC停车": 145.95,
+        "交通": 85.85,
+        "养车": 9.99,
+        "黄金": 7.77
+      },
+      "by_platform": {
+        "线下扫码·支付宝": 2510.19,
+        "社保": 2238.0,
+        "京东": 1535.0,
+        "线下扫码·微信": 656.8,
+        "拼多多": 615.88,
+        "美团/点评": 571.7,
+        "加油": 384.33,
+        "盒马": 234.68,
+        "ETC/停车": 145.95,
+        "淘宝": 94.16,
+        "出行": 80.88,
+        "Apple": 15.0
+      },
+      "by_funding": {
+        "微信": 3380.81,
+        "支付宝·日常": 2702.03,
+        "京东在线支付": 1535.0,
+        "Mastercard 信用卡": 553.33,
+        "海外支付(淘宝)": 498.0,
+        "MasterCard 外币卡": 412.4,
+        "美团月付": 0.99,
+        "支付宝小荷包": 0.01
+      },
+      "flows": [
+        {
+          "funding": "微信",
+          "platform": "社保",
+          "category": "社保",
+          "amount": 2238.0
+        },
+        {
+          "funding": "京东在线支付",
+          "platform": "京东",
+          "category": "其他",
+          "amount": 1500.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "餐饮",
+          "amount": 1035.37
+        },
+        {
+          "funding": "海外支付(淘宝)",
+          "platform": "线下扫码·支付宝",
+          "category": "服饰",
+          "amount": 498.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "日用百货",
+          "amount": 461.23
+        },
+        {
+          "funding": "微信",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 401.71
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "加油",
+          "category": "加油",
+          "amount": 384.33
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 345.6
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "住房",
+          "amount": 250.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "盒马",
+          "category": "餐饮",
+          "amount": 226.91
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "餐饮",
+          "amount": 212.2
+        },
+        {
+          "funding": "MasterCard 外币卡",
+          "platform": "拼多多",
+          "category": "数码",
+          "amount": 187.14
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 169.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "其他",
+          "amount": 146.02
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "ETC/停车",
+          "category": "ETC停车",
+          "amount": 145.95
+        },
+        {
+          "funding": "MasterCard 外币卡",
+          "platform": "拼多多",
+          "category": "餐饮",
+          "amount": 112.89
+        },
+        {
+          "funding": "MasterCard 外币卡",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 112.37
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 111.87
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "日用百货",
+          "amount": 92.7
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "淘宝",
+          "category": "餐饮",
+          "amount": 91.25
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "文娱",
+          "amount": 80.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 58.78
+        },
+        {
+          "funding": "微信",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 47.2
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "拼多多",
+          "category": "餐饮",
+          "amount": 44.41
+        },
+        {
+          "funding": "京东在线支付",
+          "platform": "京东",
+          "category": "餐饮",
+          "amount": 35.0
+        },
+        {
+          "funding": "微信",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 22.1
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "其他",
+          "amount": 21.9
+        },
+        {
+          "funding": "微信",
+          "platform": "Apple",
+          "category": "数码",
+          "amount": 15.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "住房",
+          "amount": 10.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "养车",
+          "amount": 9.99
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "盒马",
+          "category": "黄金",
+          "amount": 7.77
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "交通",
+          "amount": 3.98
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "淘宝",
+          "category": "其他",
+          "amount": 2.9
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "交通",
+          "amount": 0.99
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "淘宝",
+          "category": "文娱",
+          "amount": 0.01
+        }
+      ]
+    },
+    "2026-02": {
+      "ym": "2026-02",
+      "year": 2026,
+      "month": 2,
+      "days_in_month": 28,
+      "max_day": 28,
+      "is_partial": false,
+      "count": 144,
+      "total": 10704.49,
+      "fixed": 5268.0,
+      "personal": 5436.49,
+      "budget": 4000.0,
+      "note": "2 月个人开销 ¥5,436.49（超预算 ¥1,436.49），春节返乡及福州出行拉动加油（¥1,056.60）与旅行住宿（¥485.56），另有退租实付房租 ¥2,920.00。",
+      "by_category": {
+        "住房": 3030.0,
+        "社保": 2238.0,
+        "餐饮": 1804.88,
+        "加油": 1056.6,
+        "其他": 966.53,
+        "日用百货": 608.73,
+        "旅行住宿": 485.56,
+        "文娱": 278.37,
+        "服饰": 127.5,
+        "交通": 85.22,
+        "数码": 23.1
+      },
+      "by_platform": {
+        "房租/公寓": 2920.0,
+        "社保": 2238.0,
+        "线下扫码·微信": 1656.94,
+        "线下扫码·支付宝": 1638.26,
+        "加油": 1056.6,
+        "拼多多": 522.99,
+        "美团/点评": 347.01,
+        "京东": 141.91,
+        "淘宝": 93.12,
+        "出行": 46.02,
+        "叮咚买菜": 22.64,
+        "Apple": 21.0
+      },
+      "by_funding": {
+        "微信": 7330.39,
+        "Mastercard 信用卡": 1121.5,
+        "支付宝·日常": 872.47,
+        "支付宝小荷包": 550.2,
+        "花呗": 445.56,
+        "MasterCard 外币卡": 136.96,
+        "美团月付": 105.5,
+        "京东白条": 91.31,
+        "京东在线支付": 50.6
+      },
+      "flows": [
+        {
+          "funding": "微信",
+          "platform": "房租/公寓",
+          "category": "住房",
+          "amount": 2920.0
+        },
+        {
+          "funding": "微信",
+          "platform": "社保",
+          "category": "社保",
+          "amount": 2238.0
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "加油",
+          "category": "加油",
+          "amount": 961.5
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "餐饮",
+          "amount": 790.54
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "其他",
+          "amount": 660.5
+        },
+        {
+          "funding": "花呗",
+          "platform": "线下扫码·支付宝",
+          "category": "旅行住宿",
+          "amount": 445.56
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "餐饮",
+          "amount": 281.0
+        },
+        {
+          "funding": "微信",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 273.34
+        },
+        {
+          "funding": "微信",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 219.61
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 160.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "餐饮",
+          "amount": 157.5
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "其他",
+          "amount": 140.07
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "日用百货",
+          "amount": 138.56
+        },
+        {
+          "funding": "MasterCard 外币卡",
+          "platform": "拼多多",
+          "category": "其他",
+          "amount": 136.96
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "服饰",
+          "amount": 127.5
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 112.69
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "住房",
+          "amount": 100.0
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 99.3
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "加油",
+          "category": "加油",
+          "amount": 95.1
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "淘宝",
+          "category": "餐饮",
+          "amount": 93.12
+        },
+        {
+          "funding": "京东白条",
+          "platform": "京东",
+          "category": "餐饮",
+          "amount": 91.31
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 73.97
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "日用百货",
+          "amount": 61.5
+        },
+        {
+          "funding": "京东在线支付",
+          "platform": "京东",
+          "category": "餐饮",
+          "amount": 50.6
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 44.51
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "文娱",
+          "amount": 44.4
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "旅行住宿",
+          "amount": 40.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "交通",
+          "amount": 33.0
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "其他",
+          "amount": 29.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "叮咚买菜",
+          "category": "日用百货",
+          "amount": 22.64
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 21.9
+        },
+        {
+          "funding": "微信",
+          "platform": "Apple",
+          "category": "数码",
+          "amount": 21.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "住房",
+          "amount": 10.0
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "交通",
+          "amount": 6.2
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "数码",
+          "amount": 2.1
+        },
+        {
+          "funding": "微信",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 1.5
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 0.01
+        }
+      ]
+    },
+    "2026-03": {
+      "ym": "2026-03",
+      "year": 2026,
+      "month": 3,
+      "days_in_month": 31,
+      "max_day": 31,
+      "is_partial": false,
+      "count": 173,
+      "total": 6447.56,
+      "fixed": 2451.9,
+      "personal": 3995.66,
+      "budget": 4000.0,
+      "note": "3 月个人开销 ¥3,995.66，刚好落在 ¥4,000 预算线内；当月含购置佳能 CP1500 照片打印机（¥860.00），其余日常开销约 ¥3,135.66。",
+      "by_category": {
+        "社保": 2238.0,
+        "餐饮": 1055.9,
+        "数码": 866.0,
+        "日用百货": 847.58,
+        "其他": 728.2,
+        "住房": 197.0,
+        "加油": 188.0,
+        "文娱": 184.76,
+        "交通": 125.22,
+        "黄金": 16.9
+      },
+      "by_platform": {
+        "社保": 2238.0,
+        "线下扫码·微信": 1430.97,
+        "线下扫码·支付宝": 1333.85,
+        "拼多多": 551.79,
+        "美团/点评": 527.7,
+        "加油": 188.0,
+        "出行": 123.41,
+        "淘宝": 24.4,
+        "叮咚买菜": 23.34,
+        "Apple": 6.0,
+        "京东": 0.1
+      },
+      "by_funding": {
+        "微信": 4697.09,
+        "支付宝小荷包": 931.67,
+        "支付宝·日常": 582.19,
+        "Mastercard 信用卡": 188.0,
+        "美团月付": 48.51,
+        "京东在线支付": 0.1
+      },
+      "flows": [
+        {
+          "funding": "微信",
+          "platform": "社保",
+          "category": "社保",
+          "amount": 2238.0
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "数码",
+          "amount": 860.0
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "其他",
+          "amount": 595.97
+        },
+        {
+          "funding": "微信",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 502.99
+        },
+        {
+          "funding": "微信",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 479.19
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "餐饮",
+          "amount": 263.1
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "餐饮",
+          "amount": 245.77
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "日用百货",
+          "amount": 234.8
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "住房",
+          "amount": 197.0
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "加油",
+          "category": "加油",
+          "amount": 188.0
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "文娱",
+          "amount": 140.1
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 105.82
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "其他",
+          "amount": 102.43
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "日用百货",
+          "amount": 60.99
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 48.8
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 42.78
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "其他",
+          "amount": 29.8
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "淘宝",
+          "category": "餐饮",
+          "amount": 24.4
+        },
+        {
+          "funding": "微信",
+          "platform": "叮咚买菜",
+          "category": "餐饮",
+          "amount": 23.34
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "餐饮",
+          "amount": 20.0
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "黄金",
+          "amount": 16.9
+        },
+        {
+          "funding": "微信",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 16.6
+        },
+        {
+          "funding": "微信",
+          "platform": "Apple",
+          "category": "数码",
+          "amount": 6.0
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 1.88
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "交通",
+          "amount": 1.81
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 0.99
+        },
+        {
+          "funding": "京东在线支付",
+          "platform": "京东",
+          "category": "餐饮",
+          "amount": 0.1
+        }
+      ]
+    },
+    "2026-04": {
+      "ym": "2026-04",
+      "year": 2026,
+      "month": 4,
+      "days_in_month": 30,
+      "max_day": 30,
+      "is_partial": false,
+      "count": 154,
+      "total": 7662.83,
+      "fixed": 2363.0,
+      "personal": 5299.83,
+      "budget": 4000.0,
+      "note": "4 月个人开销 ¥5,299.83（超预算 ¥1,299.83），含更换汽车轮胎（¥484.50）、加油（¥387.89）及餐饮 ¥1,524.11。",
+      "by_category": {
+        "社保": 2238.0,
+        "餐饮": 1524.11,
+        "其他": 1056.17,
+        "日用百货": 1036.59,
+        "养车": 484.5,
+        "加油": 387.89,
+        "文娱": 355.6,
+        "旅行住宿": 269.7,
+        "交通": 128.77,
+        "住房": 125.0,
+        "ETC停车": 50.5,
+        "数码": 6.0
+      },
+      "by_platform": {
+        "线下扫码·微信": 2294.5,
+        "社保": 2238.0,
+        "线下扫码·支付宝": 998.62,
+        "拼多多": 494.68,
+        "京东": 484.5,
+        "加油": 387.89,
+        "美团/点评": 361.7,
+        "叮咚买菜": 240.6,
+        "盒马": 78.59,
+        "ETC/停车": 50.5,
+        "淘宝": 16.45,
+        "出行": 10.8,
+        "Apple": 6.0
+      },
+      "by_funding": {
+        "微信": 5658.79,
+        "支付宝·日常": 718.61,
+        "京东在线支付": 484.5,
+        "Mastercard 信用卡": 389.39,
+        "支付宝小荷包": 359.96,
+        "美团月付": 51.58
+      },
+      "flows": [
+        {
+          "funding": "微信",
+          "platform": "社保",
+          "category": "社保",
+          "amount": 2238.0
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "餐饮",
+          "amount": 681.6
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "其他",
+          "amount": 632.42
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "日用百货",
+          "amount": 528.91
+        },
+        {
+          "funding": "京东在线支付",
+          "platform": "京东",
+          "category": "养车",
+          "amount": 484.5
+        },
+        {
+          "funding": "微信",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 319.07
+        },
+        {
+          "funding": "微信",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 310.12
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "旅行住宿",
+          "amount": 254.5
+        },
+        {
+          "funding": "微信",
+          "platform": "叮咚买菜",
+          "category": "餐饮",
+          "amount": 240.6
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "文娱",
+          "amount": 218.1
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "其他",
+          "amount": 201.7
+        },
+        {
+          "funding": "微信",
+          "platform": "加油",
+          "category": "加油",
+          "amount": 200.0
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "线下扫码·支付宝",
+          "category": "其他",
+          "amount": 192.0
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "加油",
+          "category": "加油",
+          "amount": 187.89
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "餐饮",
+          "amount": 146.12
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 127.9
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "住房",
+          "amount": 125.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 109.8
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "交通",
+          "amount": 108.47
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "盒马",
+          "category": "餐饮",
+          "amount": 78.59
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 51.58
+        },
+        {
+          "funding": "微信",
+          "platform": "ETC/停车",
+          "category": "ETC停车",
+          "amount": 50.5
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 47.71
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "其他",
+          "amount": 29.1
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 27.7
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "淘宝",
+          "category": "餐饮",
+          "amount": 15.5
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "旅行住宿",
+          "amount": 15.2
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "日用百货",
+          "amount": 13.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 10.8
+        },
+        {
+          "funding": "Mastercard 信用卡",
+          "platform": "线下扫码·支付宝",
+          "category": "交通",
+          "amount": 9.5
+        },
+        {
+          "funding": "微信",
+          "platform": "Apple",
+          "category": "数码",
+          "amount": 6.0
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "淘宝",
+          "category": "其他",
+          "amount": 0.95
+        }
+      ]
+    },
+    "2026-05": {
+      "ym": "2026-05",
+      "year": 2026,
+      "month": 5,
+      "days_in_month": 31,
+      "max_day": 31,
+      "is_partial": false,
+      "count": 231,
+      "total": 27233.67,
+      "fixed": 5358.0,
+      "personal": 21875.67,
+      "budget": 4000.0,
+      "note": "5 月个人开销 ¥21,875.67，主要增量来自购置 Apple MacBook Pro（¥15,139.97，含 3% 手续费）及沈阳—上海往返差旅交通（¥1,969.00），剔除 MacBook 后约为 ¥6,735.70。",
+      "by_category": {
+        "数码": 15145.97,
+        "住房": 3120.0,
+        "社保": 2238.0,
+        "餐饮": 2119.27,
+        "交通": 1490.15,
+        "其他": 908.15,
+        "旅行住宿": 848.1,
+        "文娱": 735.0,
+        "日用百货": 614.03,
+        "运动户外": 15.0
+      },
+      "by_platform": {
+        "拼多多": 15386.79,
+        "线下扫码·支付宝": 6050.13,
+        "线下扫码·微信": 2400.41,
+        "社保": 2238.0,
+        "美团/点评": 750.33,
+        "出行": 260.87,
+        "叮咚买菜": 140.19,
+        "Apple": 6.0,
+        "淘宝": 0.95
+      },
+      "by_funding": {
+        "MasterCard 外币卡": 15139.97,
+        "微信": 5768.69,
+        "招商银行储蓄卡": 3120.0,
+        "支付宝小荷包": 1897.97,
+        "支付宝·日常": 659.69,
+        "花呗": 418.5,
+        "江苏银行信用购": 223.5,
+        "美团月付": 5.35
+      },
+      "flows": [
+        {
+          "funding": "MasterCard 外币卡",
+          "platform": "拼多多",
+          "category": "数码",
+          "amount": 15139.97
+        },
+        {
+          "funding": "招商银行储蓄卡",
+          "platform": "线下扫码·支付宝",
+          "category": "住房",
+          "amount": 3120.0
+        },
+        {
+          "funding": "微信",
+          "platform": "社保",
+          "category": "社保",
+          "amount": 2238.0
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "餐饮",
+          "amount": 1151.64
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "其他",
+          "amount": 907.2
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "旅行住宿",
+          "amount": 803.0
+        },
+        {
+          "funding": "微信",
+          "platform": "美团/点评",
+          "category": "餐饮",
+          "amount": 736.52
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "交通",
+          "amount": 547.0
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "线下扫码·支付宝",
+          "category": "文娱",
+          "amount": 536.0
+        },
+        {
+          "funding": "花呗",
+          "platform": "线下扫码·支付宝",
+          "category": "交通",
+          "amount": 393.0
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 248.15
+        },
+        {
+          "funding": "微信",
+          "platform": "拼多多",
+          "category": "日用百货",
+          "amount": 246.82
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "日用百货",
+          "amount": 233.61
+        },
+        {
+          "funding": "江苏银行信用购",
+          "platform": "线下扫码·支付宝",
+          "category": "交通",
+          "amount": 223.5
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "文娱",
+          "amount": 199.0
+        },
+        {
+          "funding": "微信",
+          "platform": "叮咚买菜",
+          "category": "餐饮",
+          "amount": 140.19
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "日用百货",
+          "amount": 133.6
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "餐饮",
+          "amount": 90.92
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "交通",
+          "amount": 43.0
+        },
+        {
+          "funding": "花呗",
+          "platform": "线下扫码·支付宝",
+          "category": "旅行住宿",
+          "amount": 25.5
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "旅行住宿",
+          "amount": 19.6
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "线下扫码·支付宝",
+          "category": "运动户外",
+          "amount": 15.0
+        },
+        {
+          "funding": "支付宝小荷包",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 11.97
+        },
+        {
+          "funding": "微信",
+          "platform": "线下扫码·微信",
+          "category": "交通",
+          "amount": 8.97
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "美团/点评",
+          "category": "交通",
+          "amount": 8.46
+        },
+        {
+          "funding": "微信",
+          "platform": "Apple",
+          "category": "数码",
+          "amount": 6.0
+        },
+        {
+          "funding": "美团月付",
+          "platform": "美团/点评",
+          "category": "交通",
+          "amount": 5.35
+        },
+        {
+          "funding": "支付宝·日常",
+          "platform": "淘宝",
+          "category": "其他",
+          "amount": 0.95
+        },
+        {
+          "funding": "微信",
+          "platform": "出行",
+          "category": "交通",
+          "amount": 0.75
+        }
+      ]
+    },
     "2026-06": {
       "ym": "2026-06",
       "year": 2026,
